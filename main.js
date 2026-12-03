@@ -98,6 +98,25 @@ nv.querySelectorAll("a").forEach(
       mb.classList.remove("open");
     }),
 );
+const dl = document.getElementById("dlcat");
+dl.addEventListener("click", (e) => {
+  try {
+    const s = atob(document.getElementById("pdfdata").textContent.trim()),
+      u = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+    const url = URL.createObjectURL(
+        new Blob([u], { type: "application/octet-stream" }),
+      ),
+      a = document.createElement("a");
+    a.href = url;
+    a.download = "ICKO-Product-Catalogue.pdf";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    e.preventDefault();
+  } catch (_) {}
+});
 $("[data-r]").forEach((a) =>
   a.addEventListener(
     "click",

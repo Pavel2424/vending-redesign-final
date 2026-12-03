@@ -740,6 +740,23 @@ select option {
 .ci a:hover {
   color: var(--am);
 }
+.ch {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+.ci .ch a {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--am);
+  border: 1px solid rgba(217, 138, 43, 0.45);
+  border-radius: 99px;
+  padding: 1px 12px;
+}
+.ci .ch a:hover {
+  background: var(--am);
+  color: #1a1109;
+}
 footer {
   border-top: 1px solid var(--line);
   padding: 30px 0;
