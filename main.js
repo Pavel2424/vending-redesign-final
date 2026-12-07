@@ -117,6 +117,39 @@ dl.addEventListener("click", (e) => {
     e.preventDefault();
   } catch (_) {}
 });
+const cf = document.getElementById("cf");
+cf.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const bt = cf.querySelector("button"),
+    st = document.getElementById("fs");
+  bt.disabled = true;
+  bt.textContent = "Sending…";
+  st.className = "";
+  st.textContent = "";
+  try {
+    const r = await fetch("https://formsubmit.co/ajax/info@vending.mk", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(Object.fromEntries(new FormData(cf))),
+    });
+    const j = await r.json();
+    if (r.ok && String(j.success) === "true") {
+      st.className = "ok";
+      st.textContent =
+        "Thank you! Your message has been sent. We’ll get back to you soon.";
+      cf.reset();
+    } else throw 0;
+  } catch (_) {
+    st.className = "er";
+    st.textContent =
+      "Something went wrong. Please try again or email us directly at info@vending.mk.";
+  }
+  bt.disabled = false;
+  bt.textContent = "Send Message";
+});
 $("[data-r]").forEach((a) =>
   a.addEventListener(
     "click",
