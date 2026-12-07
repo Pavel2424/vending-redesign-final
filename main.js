@@ -118,29 +118,33 @@ dl.addEventListener("click", (e) => {
   } catch (_) {}
 });
 const cf = document.getElementById("cf"),
-  fs = document.getElementById("fs"),
-  nx = cf.querySelector("[name=_next]");
-if (location.protocol.startsWith("http"))
-  nx.value = location.origin + location.pathname + "#sent";
-cf.addEventListener("submit", () => {
+  fs = document.getElementById("fs");
+cf.addEventListener("submit", async (e) => {
+  e.preventDefault();
   const bt = cf.querySelector("button");
-  setTimeout(() => {
-    bt.disabled = true;
-    bt.textContent = "Sending…";
-  }, 0);
-});
-addEventListener("pageshow", () => {
-  const bt = cf.querySelector("button");
+  bt.disabled = true;
+  bt.textContent = "Sending…";
+  fs.className = "";
+  fs.textContent = "";
+  try {
+    const r = await fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(new FormData(cf)).toString(),
+    });
+    if (!r.ok) throw 0;
+    fs.className = "ok";
+    fs.textContent =
+      "Thank you! Your message has been sent. We’ll get back to you soon.";
+    cf.reset();
+  } catch (_) {
+    fs.className = "er";
+    fs.textContent =
+      "Something went wrong. Please try again or email us directly at info@vending.mk.";
+  }
   bt.disabled = false;
   bt.textContent = "Send Message";
 });
-if (location.hash === "#sent") {
-  fs.className = "ok";
-  fs.textContent =
-    "Thank you! Your message has been sent. We’ll get back to you soon.";
-  history.replaceState(null, "", location.pathname);
-  setTimeout(() => document.getElementById("contact").scrollIntoView(), 150);
-}
 $("[data-r]").forEach((a) =>
   a.addEventListener(
     "click",

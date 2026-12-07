@@ -436,24 +436,15 @@
             class="rv"
             id="cf"
             name="contact"
-            action="https://formsubmit.co/info@vending.mk"
             method="POST"
+            action="/"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
           >
-            <input
-              type="hidden"
-              name="_subject"
-              value="New inquiry from ICKO website"
-            /><input type="hidden" name="_captcha" value="false" /><input
-              type="hidden"
-              name="_next"
-              value=""
-            /><input type="hidden" name="_template" value="table" /><input
-              type="text"
-              name="_honey"
-              style="display: none"
-              tabindex="-1"
-              autocomplete="off"
-            />
+            <input type="hidden" name="form-name" value="contact" />
+            <p hidden>
+              <label>Leave empty <input name="bot-field" /></label>
+            </p>
             <label
               >Name<input
                 name="name"
